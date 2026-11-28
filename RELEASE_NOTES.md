@@ -1,5 +1,25 @@
 # Release Notes
 
+## v1.0.5
+GH#1361 — re-pin `literature-review-pipeline` 1.2.34 → 1.2.35, which GH#1336's republish moved.
+
+That member was republished to carry a binding it had never had: its `dedup-and-merge` step read
+`{{step.context.source_items}}` and the workflow supplied nothing, so the step could not run.
+Publishing the fix staled this pin the moment it landed. **The pin kept resolving and its digest
+kept verifying, so an install of this template SUCCEEDED and delivered the member body without
+the fix.**
+
+**This is the fifth time this sequence has produced a template re-pin, and the second within
+twelve hours.** `software-project` v1.0.5 wrote the cause down during GH#1144: *"any member
+publish staleds any template pinning it, and nothing fails when it does."* Yesterday this
+template needed nothing — all four members current, none of them in that wave. Publishing one of
+them today created the debt, which is the same statement arriving by itself rather than by
+reasoning. GH#1339 carries the gate.
+
+No content change: the member list, the preamble and the roles are unchanged, and the other three
+members were verified current in the same pass. The digest is an output of the member's publish,
+read from the live catalogue rather than transcribed.
+
 ## v1.0.4
 Three of this project's four skrpts were pinned to superseded versions. Installing the project delivered those older versions, not the fixed ones.
 
